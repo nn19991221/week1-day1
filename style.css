@@ -1,0 +1,127 @@
+/* ===== 基础 ===== */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+.container { width: min(1100px, 94%); margin: 0 auto; }
+
+/* ===== Header ===== */
+header {
+  background: url("images/central_park.jpg") no-repeat center center;
+  background-size: cover;
+  height: 400px;
+  color: #fff;
+  padding: 100px 0 80px 100px; /* 统一在 header 上控制内边距 */
+}
+header h1 {
+  font-size: 50px;
+  font-weight: bold;
+  margin: 0; /* 移除多余 padding，避免双重偏移 */
+}
+
+/* ===== Nav ===== */
+nav {
+  background: #333;
+  text-align: center;
+  padding: 10px 0;
+}
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav ul li { display: inline; margin: 0 12px; }
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+nav ul li a:hover { color: yellow; }
+
+/* ===== Main ===== */
+main { padding: 22px 24px; }
+main h2 { color: darkblue; }
+main p { color: #333; }
+
+/* ===== Footer ===== */
+footer {
+  background: #222;
+  color: #ccc;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 14px;
+}
+
+/* ===== Table ===== */
+table {
+  margin: 20px auto;
+  width: 90%;
+  border-collapse: separate;
+  border-spacing: 5px; /* 需要“线条间距”时用 separate + spacing */
+}
+table, caption, th, td { border: 1px solid #000; }
+th, td {
+  height: 44px;            /* 留一个合理高度 */
+  text-align: center;
+  padding: 8px 10px;       /* 让内容更舒服 */
+}
+caption {
+  font-weight: 600;
+  height: 40px;
+  text-transform: uppercase;
+  padding-top: 15px;
+  color: #753a30;          /* 补上分号 */
+}
+
+/* ===== Form ===== */
+form {
+  width: 400px;
+  margin: 20px auto;
+}
+fieldset { border: 1px solid #333; padding: 15px; }
+legend { font-weight: bold; text-transform: uppercase; margin-bottom: 10px; }
+label { display: block; margin-bottom: 12px; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+}
+input[type="radio"] { width: auto; margin-left: 8px; }
+textarea { resize: vertical; }
+button {
+  display: block; width: 100%;
+  padding: 10px; margin-top: 15px;
+  background-color: #333; color: #fff;
+  border: none; cursor: pointer;
+}
+button:hover { background-color: #555; }
+/* ===== Page4：Gallery 两列布局 ===== */
+.gallery {
+  list-style: none;
+  margin: 20px auto;
+  padding: 0;
+  width: 90%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 一行两张 */
+  gap: 14px;
+}
+.gallery li {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0,0,0,.06);
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: 180px;            /* 缩小一半尺寸（可按需调） */
+  object-fit: cover;
+}
+
+/* 小屏改为单列 */
+@media (max-width: 640px) {
+  .gallery { grid-template-columns: 1fr; }
+  .gallery img { height: 200px; }
+}

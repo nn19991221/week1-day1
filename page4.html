@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Great Cliffs – Page 4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="page4">
+
+  <!-- Header（延用你站点的头图样式） -->
+  <header>
+    <h1>Greatest Cliffs</h1>
+  </header>
+
+  <!-- Navigation：记得其他页面的 nav 也要加上 Page 4 链接 -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="page2.html">Activities / Data</a></li>
+      <li><a href="page3.html">Contact</a></li>
+      <li><a href="page4.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main -->
+  <main>
+    <h2>My Fourth heading</h2>
+    <p>My Fourth paragraph</p>
+
+    <h3>Winterland Gallery</h3>
+
+    <ul class="gallery">
+      <li><img src="images/winterland1.jpg" alt="Winterland 1"></li>
+      <li><img src="images/winterland2.jpg" alt="Winterland 2"></li>
+      <li><img src="images/winterland3.jpg" alt="Winterland 3"></li>
+      <li><img src="images/winterland4.jpg" alt="Winterland 4"></li>
+      <li><img src="images/winterland5.jpg" alt="Winterland 5"></li>
+      <li><img src="images/winterland6.jpg" alt="Winterland 6"></li>
+    </ul>
+    
+    <ul id="gallery" class="gallery"></ul>
+  </main>
+
+  <footer>
+    &copy; 2025 Jinchen Xiao(Simon)
+  </footer>
+
+  <!-- 简单脚本：通过数组 + for 循环生成 6 张图片 -->
+  <script>
+    // 数组保存图片文件名
+    var pics = [
+      "winterland1.jpg",
+      "winterland2.jpg",
+      "winterland3.jpg",
+      "winterland4.jpg",
+      "winterland5.jpg",
+      "winterland6.jpg"
+    ];
+
+    // 目标容器
+    var ul = document.getElementById("gallery");
+
+    // for 循环生成 <li><img></li>
+    for (var i = 0; i < pics.length; i++) {
+      var li = document.createElement("li");
+      var img = document.createElement("img");
+      img.src = "images/" + pics[i];
+      img.alt = "Winterland " + (i + 1);
+      li.appendChild(img);
+      ul.appendChild(li);
+    }
+  </script>
+</body>
+</html>
